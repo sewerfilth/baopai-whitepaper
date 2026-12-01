@@ -5,7 +5,7 @@
 <h1 align="center">BaoPai Whitepaper</h1>
 
 <p align="center">
-  Version 1.14 | Open Banking Framework (OBF) | ESCCML | [https://www.cuteheart.love/baopai/press](https://cuteheart.love/baopai/press)
+  Version 1.14 | Open Banking Framework (OBF) | ESCCML | https://www.cuteheart.love/baopai/press
   <br>
   Accounting-first digital finance.
   <br>
