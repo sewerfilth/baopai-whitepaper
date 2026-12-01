@@ -7,6 +7,8 @@
 <p align="center">
   Version 1.14 | Open Banking Framework (OBF) | ESCCML | https://www.cuteheart.love/baopai/press
   <br>
+  Interactive: https://www.cuteheart.love/baopai/whitepaper/
+  <br>
   Accounting-first digital finance.
   <br>
   Escrow • Credit • Protection • Settlement • Estates
