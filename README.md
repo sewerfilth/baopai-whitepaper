@@ -5,7 +5,8 @@
 <h1 align="center">BaoPai Whitepaper</h1>
 
 <p align="center">
-  version 1.14
+  Version 1.14 | Open Banking Framework (OBF) | ESCCML https://github.com/sewerfilth/ESCCML-tech
+  <br>
   Accounting-first digital finance.
   <br>
   Escrow • Credit • Protection • Settlement • Estates
