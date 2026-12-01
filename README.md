@@ -1,59 +1,235 @@
-# BaoPai whitepaper
+<p align="center">
+  <img src="logo-200.png" alt="BaoPai Logo" width="200">
+</p>
 
-`baopai.tex` is the paper; `baopai.pdf` is its build. Every functionality section has the same parts:
-Description, Design rationale, Testing, Performance, Ecological usage, Threat model assessment, Conclusion.
+<h1 align="center">BaoPai Whitepaper</h1>
 
-## What is written and what is measured
+<p align="center">
+  Accounting-first digital finance.
+  <br>
+  Escrow • Credit • Protection • Settlement • Estates
+</p>
 
-| Part | Source | Where |
-|---|---|---|
-| Description, rationale, conclusion | written by hand | `baopai.tex` |
-| Test results, performance, ecological usage tables | **generated** from measured runs | `parts/data/<label>-{tests,perf,eco}.tex` |
-| Narrative and threat assessment per section | written by hand | `parts/<label>.tex` |
-| Measured runs | JSON, tracked in git | `data/tests-*.json`, `data/bench.json`, `data/bench-index/*.json` |
+---
 
-Never edit `parts/data/`; regenerate it.
+# What is BaoPai?
 
-## Regenerate
+BaoPai is a financial operating system built around deterministic accounting, clearing and settlement, user-owned infrastructure, and native financial primitives.
+
+Unlike traditional blockchains that focus solely on transaction execution, BaoPai is designed around the complete lifecycle of economic activity:
+
+- Transfer value
+- Hold funds safely
+- Escrow agreements
+- Extend credit
+- Issue bonds
+- Provide protection
+- Operate relays
+- Build estates
+- Settle accounts
+
+The protocol combines these functions into a single economic ledger.
+
+---
+
+# Core Principles
+
+## Accounting First
+
+Every component of BaoPai is built around the principle that money cannot appear or disappear accidentally.
+
+State changes, settlements, rewards, issuance, claims, and reserves are validated through deterministic accounting processes.
+
+---
+
+## Clearing Before Settlement
+
+Transactions are approved through relay-worker consensus and later finalized through settlement.
+
+This allows fast approvals while maintaining a canonical settlement process.
+
+---
+
+## User-Owned Infrastructure
+
+BaoPai is operated by relays and relay workers.
+
+Participants contribute to network operations and share in protocol incentives based on participation and level progression.
+
+---
+
+## Commodity Hardware
+
+The protocol is designed for operation on ordinary consumer hardware.
+
+Network participation should not require specialized mining equipment or industrial-scale infrastructure.
+
+---
+
+## Productive Capital
+
+PAI is intended to function as the reserve asset of the ecosystem.
+
+Rather than existing solely as a payment token, PAI supports:
+
+- Credit issuance
+- Settlement
+- Protection pools
+- Relay operations
+- Estate reserves
+- Governance participation
+
+---
+
+# Genesis
+
+## Initial Allocation
+
+| Allocation | PAI |
+|------------|------------:|
+| Mine Reserve | 20,000,000 |
+| Founder Grant | 1,100,000 |
+| Total | 21,100,000 |
+
+Founder allocation includes community-directed distributions and long-term ecosystem development.
+
+---
+
+## Coupon Economy
+
+BaoPai introduces coupons as an onboarding mechanism for new users.
+
+Coupons are distributed to individual wallets and may be accumulated toward participation within the wider BaoPai economy.
+
+The coupon system exists to encourage broad ownership without requiring fractional PAI ownership.
+
+---
+
+## No Decimals
+
+PAI does not contain decimal places.
+
+The smallest transferable unit is:
 
 ```
-./regen.sh                 # blocks tests gen, then the PDF   (about 10 minutes)
-./regen.sh all             # adds the network tests, the benchmarks, and the audit gate, then the PDF
-./regen.sh bench           # only the benchmarks; the Mac must be unplugged and idle
-./regen.sh --no-pdf gen    # skip the PDF rebuild (it is rebuilt after every run by default)
-./regen.sh check           # fail if a cited test is missing/failing/miscounted or a section has no benchmark
-./regen.sh --fix-counts gen   # also correct the per-file test counts quoted in the text
+1 PAI
 ```
 
-Run it on the reference machine (MacBook Air M2, 8 GB, on battery). Then review `git diff docs/whitepaper`
-and commit the data together with the source commit it measured:
+This design encourages PAI to function as a reserve and settlement asset rather than a micro-transaction currency.
 
-```
-git add docs/whitepaper && git commit -m "whitepaper: regenerate data at $(git rev-parse --short HEAD)"
-```
+---
 
-Each JSON records the source commit, the machine and the power state, so any number in the PDF can be traced to a run.
-`data/audit.json` lists anything cited in the text that the run did not confirm.
+# Native Financial Systems
 
-## Themed digests
+BaoPai includes protocol-level support for:
 
-The same source also builds five shorter papers, each the same part of every functionality section:
+## Escrow
 
-| Digest | Parts kept from every section | Extra |
-|---|---|---|
-| `baopai-whitepaper-theory.pdf` | Description, Design rationale, Conclusion | chapter introductions, glossary |
-| `baopai-whitepaper-performance.pdf` | Performance | capacity and method appendices |
-| `baopai-whitepaper-ecology.pdf` | Ecological usage | capacity and method appendices |
-| `baopai-whitepaper-security.pdf` | Threat model assessment (with residual risk and telemetry) | none |
-| `baopai-whitepaper-assurance.pdf` | Testing | test results and method appendices |
+Conduct transactions safely through mutually agreed escrow arrangements.
 
-```
-./regen.sh editions                      # build and stamp all five (also done by ./regen.sh pdf)
-python3 tools/export_editions.py --list  # what each keeps
-python3 tools/export_editions.py --only ecology   # write edition-ecology.tex only
-```
+## Credit
 
-`tools/export_editions.py` cuts the full paper at its part markers (`\fdesc`, `\frat`, `\ftest`, `\fperf`,
-`\feco`, `\fthreat`, `\fconc`); nothing is rewritten, and the generated tables are the paper's own, so a digest
-cannot disagree with the full paper. A reference to a section part that a digest leaves out reads "(in the full paper)".
-To add a digest, add one entry to `EDITIONS` in the script. The generated `edition-*.tex` and `.pdf` files are not tracked.
+Establish secured lending and lines of credit.
+
+## Protection
+
+Provide and receive coverage through protocol-native protection pools.
+
+## Bonds
+
+Issue and manage fixed-term obligations.
+
+## Messaging
+
+Exchange protocol messages directly through the ledger ecosystem.
+
+## Private Transfers
+
+Optional confidential transaction mechanisms allow value transfer without publicly revealing transfer amounts.
+
+---
+
+# Estates
+
+Estates are independent economic environments operating within BaoPai.
+
+An estate may define:
+
+- Its own reserve model
+- Its own governance
+- Its own token supply
+- Its own economic rules
+
+Estates allow communities and organizations to build specialized economies while remaining anchored to BaoPai's settlement and accounting infrastructure.
+
+---
+
+# Relay Network
+
+Relays provide network services and participate in settlement activities.
+
+Relay operators:
+
+- Gain experience
+- Increase relay levels
+- Participate in epoch rewards
+- Contribute to ecosystem reliability
+
+Eco-mode participation is encouraged through incentive structures designed to reward efficient operation.
+
+---
+
+# Governance
+
+BaoPai begins with bootstrap administration and transitions toward self-governance.
+
+Administrative responsibilities may be delegated and leased.
+
+The protocol is designed around eventual root renunciation, minimizing permanent founder authority.
+
+The long-term objective is a system that survives independently of its creator.
+
+---
+
+# Design Goals
+
+- Transparent accounting
+- Broad ownership
+- Low hardware requirements
+- Productive economic activity
+- Long-term sustainability
+- Community-operated infrastructure
+- Native financial services
+
+---
+
+# Whitepapers
+
+This repository contains the BaoPai protocol documentation, specifications, research notes, and supporting materials.
+
+Recommended reading order:
+
+1. Theory
+2. Assurance
+3. Security
+4. Ecology
+5. Performance
+6. Economics
+
+---
+
+# Status
+
+BaoPai is an actively developed protocol.
+
+Specifications may evolve as implementation, testing, governance, and community feedback continue.
+
+---
+
+# License
+
+See repository licensing information for details.
+
+---
+
+> BaoPai seeks to be not merely a blockchain, but a complete financial operating system built around accounting, settlement, and productive economic participation.
