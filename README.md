@@ -214,7 +214,7 @@ Recommended reading order:
 3. Security
 4. Ecology
 5. Performance
-6. Economics
+6. Ecology
 
 ---
 
