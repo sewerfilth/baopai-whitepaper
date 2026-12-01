@@ -232,6 +232,3 @@ Specifications may evolve as implementation, testing, governance, and community 
 
 See repository licensing information for details.
 
----
-
-> BaoPai seeks to be not merely a blockchain, but a complete financial operating system built around accounting, settlement, and productive economic participation.
